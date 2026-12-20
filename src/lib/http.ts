@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 
 export const fail = (message: string, status = 400) => NextResponse.json({ error: message }, { status });
 
+export const tooMany = () => fail("Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.", 429);
+
 const DB_ERRORS: Record<string, string> = {
   ORDER_NOT_FOUND: "Pesanan tidak ditemukan.",
   ORDER_NOT_WAITING: "Pesanan ini tidak sedang menunggu verifikasi.",

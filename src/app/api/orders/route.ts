@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getRoom, RULES } from "@/lib/catalog";
 import { normalizeWhatsapp } from "@/lib/format";
-import { fail } from "@/lib/http";
+import { fail, tooMany } from "@/lib/http";
+import { allow, clientIp } from "@/lib/rate-limit";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { hashToken, newAccessToken, newOrderNo } from "@/lib/tokens";
 
@@ -17,6 +18,7 @@ const Body = z.object({
 });
 
 export async function POST(req: Request) {
+  if (!(await allow("order", clientIp(req), 10, 600))) return tooMany();
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return fail("Data pesanan belum lengkap atau tidak valid.");
   const b = parsed.data;

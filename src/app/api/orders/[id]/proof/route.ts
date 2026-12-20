@@ -1,6 +1,7 @@
 import { NextResponse, after } from "next/server";
 import { RULES } from "@/lib/catalog";
-import { fail } from "@/lib/http";
+import { fail, tooMany } from "@/lib/http";
+import { allow, clientIp } from "@/lib/rate-limit";
 import { notifyAdminNewProof } from "@/lib/notify";
 import { effectiveStatus, publicOrder, type OrderRow } from "@/lib/orders";
 import { PROOF_BUCKET, supabaseAdmin } from "@/lib/supabase/admin";
@@ -16,6 +17,7 @@ const TYPES: Record<string, string> = {
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (!(await allow("proof", clientIp(req), 15, 600))) return tooMany();
   const form = await req.formData().catch(() => null);
   if (!form) return fail("Form tidak valid.");
   const token = String(form.get("token") ?? "");
@@ -35,6 +37,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (file.size > 5 * 1024 * 1024) return fail("Ukuran file maksimal 5 MB.");
   const ext = TYPES[file.type];
   if (!ext) return fail("Format file harus JPG, PNG, WEBP, atau HEIC.");
+  const head = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+  if (!looksLikeImage(head, ext)) return fail("File bukan gambar yang valid. Upload foto JPG, PNG, WEBP, atau HEIC.");
 
   const sb = supabaseAdmin();
   const path = `${order.order_no}/${Date.now()}.${ext}`;
@@ -63,4 +67,13 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 
   after(() => notifyAdminNewProof(updated));
   return NextResponse.json(publicOrder(updated, []));
+}
+
+/** Checks the file's first bytes, so a renamed non-image file is refused. */
+function looksLikeImage(h: Uint8Array, ext: string) {
+  const ascii = (from: number, to: number) => String.fromCharCode(...h.slice(from, to));
+  if (ext === "jpg") return h[0] === 0xff && h[1] === 0xd8 && h[2] === 0xff;
+  if (ext === "png") return h[0] === 0x89 && ascii(1, 4) === "PNG";
+  if (ext === "webp") return ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP";
+  return ascii(4, 8) === "ftyp"; // heic / heif
 }
