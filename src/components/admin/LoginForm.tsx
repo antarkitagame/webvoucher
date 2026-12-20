@@ -20,7 +20,12 @@ export default function LoginForm() {
     const { error } = await supabaseBrowser().auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/admin/reset-password`,
     });
-    if (error) return setError("Gagal mengirim link reset. Coba lagi beberapa saat lagi.");
+    if (error)
+      return setError(
+        error.status === 429
+          ? "Batas kirim email Supabase tercapai. Tunggu sekitar 1 jam, lalu coba lagi."
+          : "Gagal mengirim link reset. Coba lagi beberapa saat lagi.",
+      );
     setInfo("Kalau email terdaftar, link untuk atur password baru sudah dikirim.");
   }
 
