@@ -44,6 +44,10 @@ export default function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <Link href="/admin/login" className="btn btn-ghost hidden !px-4 !py-2.5 !text-sm sm:inline-flex">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5 6c0-2.2 2.2-4 5-4s5 1.8 5 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
+            Admin
+          </Link>
           <Link href="/#ruangan" className="btn btn-primary hidden !py-2.5 !text-sm sm:inline-flex">
             Beli Voucher
           </Link>
@@ -77,9 +81,14 @@ export default function Header() {
                 </Link>
               </motion.div>
             ))}
-            <Link href="/#ruangan" onClick={() => setOpen(false)} className="btn btn-primary mt-2 w-full">
-              Beli Voucher
-            </Link>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <Link href="/admin/login" onClick={() => setOpen(false)} className="btn btn-ghost w-full">
+                Admin
+              </Link>
+              <Link href="/#ruangan" onClick={() => setOpen(false)} className="btn btn-primary w-full">
+                Beli Voucher
+              </Link>
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>
