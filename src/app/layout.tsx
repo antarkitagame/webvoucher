@@ -5,6 +5,7 @@ import "@fontsource/poppins/500.css";
 import "@fontsource/poppins/600.css";
 import "@fontsource/poppins/700.css";
 import "./globals.css";
+import AuthRedirect from "@/components/AuthRedirect";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
@@ -19,7 +20,10 @@ export const viewport: Viewport = { themeColor: "#13171b" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        <AuthRedirect />
+        {children}
+      </body>
     </html>
   );
 }
