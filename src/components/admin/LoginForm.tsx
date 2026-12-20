@@ -11,6 +11,18 @@ export default function LoginForm() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
+
+  async function forgot() {
+    setError(null);
+    setInfo(null);
+    if (!email) return setError("Isi email dulu, lalu klik Lupa password.");
+    const { error } = await supabaseBrowser().auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/admin/reset-password`,
+    });
+    if (error) return setError("Gagal mengirim link reset. Coba lagi beberapa saat lagi.");
+    setInfo("Kalau email terdaftar, link untuk atur password baru sudah dikirim.");
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -42,7 +54,9 @@ export default function LoginForm() {
         </div>
       </div>
       {error && <p role="alert" className="mt-4 rounded-xl bg-bad/10 px-4 py-3 text-sm text-bad ring-1 ring-bad/30">{error}</p>}
+      {info && <p className="mt-4 rounded-xl bg-ok/10 px-4 py-3 text-sm text-ok ring-1 ring-ok/30">{info}</p>}
       <button className="btn btn-primary mt-6 w-full" disabled={busy}>{busy ? "Masuk…" : "Masuk"}</button>
+      <button type="button" onClick={forgot} className="text-muted mt-3 w-full text-center text-xs hover:text-white">Lupa password?</button>
     </motion.form>
   );
 }
