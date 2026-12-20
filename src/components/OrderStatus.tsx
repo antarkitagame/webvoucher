@@ -8,6 +8,7 @@ import { BANK, RULES, VARIANT_HINT, VARIANT_LABEL } from "@/lib/catalog";
 import { dateTime, rupiah } from "@/lib/format";
 import type { PublicOrder } from "@/lib/orders";
 import CopyButton from "./ui/CopyButton";
+import { saveOrder } from "@/lib/saved-orders";
 
 const STEPS = ["Pesanan dibuat", "Transfer & upload bukti", "Verifikasi admin", "Kode voucher terbit"];
 
@@ -32,6 +33,19 @@ const ease = [0.16, 1, 0.3, 1] as const;
 export default function OrderStatus({ initial, token }: { initial: PublicOrder; token: string }) {
   const [order, setOrder] = useState(initial);
   const waiting = order.status === "waiting_verification";
+
+  // Remember this order on the device so the customer can reopen it from "Cek Pesanan" later.
+  useEffect(() => {
+    if (!token) return;
+    saveOrder({
+      id: initial.id,
+      token,
+      orderNo: initial.orderNo,
+      productName: initial.productName,
+      quantity: initial.quantity,
+      createdAt: initial.createdAt,
+    });
+  }, [initial, token]);
 
   // Poll while the admin is verifying, so the codes appear without a reload.
   useEffect(() => {
