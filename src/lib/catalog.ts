@@ -93,7 +93,7 @@ export const ROOMS: Room[] = [
     facilities: ["Smart TV 65 Inch", "Nintendo", "Mini Karaoke", "Board Game", "Gitar"],
     capacity: 7,
     price: { weekday: 100000, weekend: 140000 },
-    image: "/images/leisure.webp",
+    image: "/images/leisure-space.webp",
   },
 ];
 
