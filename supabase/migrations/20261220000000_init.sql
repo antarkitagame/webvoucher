@@ -65,7 +65,7 @@ create table if not exists public.holidays (
 
 -- ---------- updated_at otomatis ---------------------------------------
 create or replace function public.touch_updated_at() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = public as $$
 begin new.updated_at := now(); return new; end $$;
 
 drop trigger if exists orders_touch on public.orders;
@@ -76,7 +76,7 @@ for each row execute function public.touch_updated_at();
 -- 32 karakter tanpa huruf/angka yang mirip (0/O, 1/I). Sumber acak:
 -- gen_random_uuid() (CSPRNG bawaan Postgres), hanya byte yang benar-benar acak.
 create or replace function public.generate_voucher_code() returns text
-language plpgsql volatile as $$
+language plpgsql volatile set search_path = public as $$
 declare
   alphabet constant text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   b bytea;
@@ -189,4 +189,7 @@ revoke all on function public.generate_voucher_code()          from public, anon
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('payment-proofs', 'payment-proofs', false, 5242880,
         array['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'])
-on conflict (id) do nothing;
+on conflict (id) do update
+  set public = false,
+      file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
