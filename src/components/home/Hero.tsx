@@ -63,7 +63,7 @@ export default function Hero() {
         </h1>
         <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <p className="hero-fade text-muted max-w-xl text-base leading-relaxed md:text-lg">
-            Beli voucher main {RULES.durationHours} jam secara online. Transfer, upload bukti, dan kode voucher dikirim
+            Beli tiket main {RULES.durationHours} jam secara online. Transfer, upload bukti, dan kode tiket dikirim
             otomatis setelah pembayaran diverifikasi.
           </p>
           <div className="hero-fade flex flex-wrap gap-3">
@@ -78,7 +78,7 @@ export default function Hero() {
         <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-line ring-1 ring-line md:grid-cols-4">
           {[
             ["6", "Tipe ruangan privat"],
-            [`${RULES.durationHours} jam`, "Durasi per voucher"],
+            [`${RULES.durationHours} jam`, "Durasi per tiket"],
             [`≤ ${RULES.verifyMinutes} mnt`, "Verifikasi pembayaran"],
             [`${RULES.voucherValidDays} hari`, "Masa berlaku kode"],
           ].map(([v, l]) => (

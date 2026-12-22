@@ -29,7 +29,7 @@ export default function SavedOrders() {
             <Link href={`/pesanan/${o.id}?t=${o.token}`} className="card flex items-center justify-between gap-4 p-4 transition-colors hover:border-glow/50">
               <span>
                 <span className="block font-mono font-semibold">{o.orderNo}</span>
-                <span className="text-muted block text-xs">{o.productName} · {o.quantity} voucher · {dateTime(o.createdAt)}</span>
+                <span className="text-muted block text-xs">{o.productName} · {o.quantity} tiket · {dateTime(o.createdAt)}</span>
               </span>
               <span className="text-glow text-sm">Lihat →</span>
             </Link>

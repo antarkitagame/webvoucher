@@ -1,9 +1,8 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { BANK, RULES } from "@/lib/catalog";
+import { ADMIN_WA, BANK, RULES } from "@/lib/catalog";
 
 export default function Footer() {
-  const wa = process.env.NEXT_PUBLIC_ADMIN_WHATSAPP;
   const ig = process.env.NEXT_PUBLIC_INSTAGRAM;
   return (
     <footer className="relative mt-24 border-t border-line">
@@ -11,7 +10,7 @@ export default function Footer() {
         <div>
           <Logo />
           <p className="text-muted mt-5 max-w-sm text-sm leading-relaxed">
-            Game center dengan private room di Malang. Beli voucher main {RULES.durationHours} jam secara online,
+            Game center dengan private room di Malang. Beli tiket main {RULES.durationHours} jam secara online,
             tunjukkan kodenya di kasir, langsung main.
           </p>
         </div>
@@ -28,8 +27,8 @@ export default function Footer() {
           <ul className="text-muted space-y-2.5">
             <li>Transfer {BANK.bank} · {BANK.accountNumberDisplay}</li>
             <li>a.n. {BANK.accountName}</li>
-            {wa && (
-              <li><a className="hover:text-white" href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer">WhatsApp admin</a></li>
+            {(
+              <li><a className="hover:text-white" href={ADMIN_WA.url} target="_blank" rel="noreferrer">WhatsApp admin · {ADMIN_WA.display}</a></li>
             )}
             {ig && (
               <li><a className="hover:text-white" href={`https://instagram.com/${ig}`} target="_blank" rel="noreferrer">Instagram @{ig}</a></li>

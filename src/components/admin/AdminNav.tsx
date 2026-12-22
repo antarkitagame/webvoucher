@@ -6,7 +6,7 @@ import Logo from "@/components/Logo";
 
 const LINKS = [
   { href: "/admin", label: "Verifikasi pembayaran" },
-  { href: "/admin/redeem", label: "Redeem voucher" },
+  { href: "/admin/redeem", label: "Redeem tiket" },
   { href: "/admin/tanggal-merah", label: "Tanggal merah" },
 ];
 

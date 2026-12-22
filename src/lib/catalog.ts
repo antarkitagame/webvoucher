@@ -118,7 +118,7 @@ export const VARIANT_HINT: Record<Variant, string> = {
 export const RULES = {
   durationHours: 2,
   verifyMinutes: 20,
-  voucherValidDays: 7,
+  voucherValidDays: 30,
   unpaidExpiryHours: 24,
   maxQty: 10,
 };
@@ -133,3 +133,10 @@ export const BANK = {
 export function getRoom(slug: string) {
   return ROOMS.find((r) => r.slug === slug);
 }
+
+/** Admin WhatsApp: customers confirm room availability here before using a ticket. */
+export const ADMIN_WA = {
+  number: "628811456777",
+  display: "+62 881-1456-777",
+  url: "https://api.whatsapp.com/send/?phone=%2B628811456777&text&type=phone_number&app_absent=0",
+};

@@ -4,14 +4,15 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { BANK, RULES } from "@/lib/catalog";
+import BookingNotice from "@/components/BookingNotice";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const STEPS = [
-  { t: "Pilih ruangan & hari", d: "Pilih ruangan, voucher Weekday atau Weekend, lalu jumlah voucher yang mau dibeli." },
+  { t: "Pilih ruangan & hari", d: "Pilih ruangan, tiket Weekday atau Weekend, lalu jumlah tiket yang mau dibeli." },
   { t: `Transfer ke ${BANK.bank}`, d: `Transfer sesuai total ke rekening ${BANK.bank} ${BANK.accountNumberDisplay} a.n. ${BANK.accountName}.` },
   { t: "Upload bukti transfer", d: `Admin memverifikasi pembayaranmu maksimal ${RULES.verifyMinutes} menit setelah bukti diunggah.` },
-  { t: "Terima kode & main", d: `Kode unik dikirim otomatis. Tunjukkan di kasir, berlaku ${RULES.voucherValidDays} hari dan sekali pakai.` },
+  { t: "Terima kode & main", d: `Kode unik terbit otomatis, berlaku ${RULES.voucherValidDays} hari sejak pembelian dan sekali pakai. Konfirmasi ketersediaan ruangan ke admin, lalu tunjukkan kode di kasir.` },
 ];
 
 export default function HowItWorks() {
@@ -54,9 +55,10 @@ export default function HowItWorks() {
             Empat langkah, kode langsung di tanganmu.
           </h2>
           <p className="text-muted mt-5 max-w-md leading-relaxed">
-            Tanpa aplikasi tambahan. Semua status pesanan bisa kamu pantau dari halaman pesanan, dan kode voucher dibuat
+            Tanpa aplikasi tambahan. Semua status pesanan bisa kamu pantau dari halaman pesanan, dan kode tiket dibuat
             serta dikirim otomatis oleh sistem.
           </p>
+          <BookingNotice className="mt-8 max-w-md" compact />
         </div>
         <ol className="hiw-list relative">
           <span className="absolute left-[19px] top-2 h-[calc(100%-1rem)] w-px bg-line" aria-hidden />

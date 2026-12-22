@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import QRCode from "qrcode";
-import { BANK, RULES, VARIANT_HINT, VARIANT_LABEL } from "@/lib/catalog";
+import { ADMIN_WA, BANK, RULES, VARIANT_HINT, VARIANT_LABEL } from "@/lib/catalog";
 import { dateTime, rupiah } from "@/lib/format";
 import type { PublicOrder } from "@/lib/orders";
 import CopyButton from "./ui/CopyButton";
+import BookingNotice from "./BookingNotice";
 import { saveOrder } from "@/lib/saved-orders";
 
-const STEPS = ["Pesanan dibuat", "Transfer & upload bukti", "Verifikasi admin", "Kode voucher terbit"];
+const STEPS = ["Pesanan dibuat", "Transfer & upload bukti", "Verifikasi admin", "Kode tiket terbit"];
 
 function stepIndex(s: PublicOrder["status"]) {
   if (s === "paid") return 4;
@@ -69,7 +70,7 @@ export default function OrderStatus({ initial, token }: { initial: PublicOrder; 
             {order.orderNo} <CopyButton value={order.orderNo} />
           </h1>
           <p className="text-muted mt-2 text-sm">
-            {order.productName} · {VARIANT_LABEL[order.variant]} · {order.quantity} voucher · dibuat {dateTime(order.createdAt)}
+            {order.productName} · {VARIANT_LABEL[order.variant]} · {order.quantity} tiket · dibuat {dateTime(order.createdAt)}
           </p>
         </div>
         {token && (
@@ -240,7 +241,7 @@ function Waiting({ order }: { order: PublicOrder }) {
   const total = RULES.verifyMinutes * 60_000;
   const mm = String(Math.floor(left / 60_000)).padStart(2, "0");
   const ss = String(Math.floor((left % 60_000) / 1000)).padStart(2, "0");
-  const wa = process.env.NEXT_PUBLIC_ADMIN_WHATSAPP;
+  const wa = ADMIN_WA.number;
   const r = 70;
   const c = 2 * Math.PI * r;
 
@@ -270,7 +271,7 @@ function Waiting({ order }: { order: PublicOrder }) {
         <h2 className="mt-3 text-2xl font-semibold">Bukti transfer sudah kami terima.</h2>
         <p className="text-muted mt-2 leading-relaxed">
           Admin akan memverifikasi pembayaran maksimal {RULES.verifyMinutes} menit (sampai {dateTime(order.verifyDeadline)}).
-          Halaman ini akan otomatis menampilkan kode voucher begitu pembayaran disetujui, dan kode juga dikirim ke WhatsApp/email kamu.
+          Halaman ini akan otomatis menampilkan kode tiket begitu pembayaran disetujui, dan kode juga dikirim ke WhatsApp/email kamu.
         </p>
         {left === 0 && (
           <p className="mt-4 rounded-xl bg-white/5 p-4 text-sm ring-1 ring-line">
@@ -339,15 +340,16 @@ function Vouchers({ order }: { order: PublicOrder }) {
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="m5.5 9.2 2.3 2.3 4.7-4.8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
             Pembayaran terverifikasi
           </p>
-          <h2 className="mt-2 text-2xl font-semibold">Ini kode voucher kamu.</h2>
+          <h2 className="mt-2 text-2xl font-semibold">Ini kode tiket kamu.</h2>
         </div>
-        <p className="text-muted max-w-sm text-sm">Tunjukkan kode atau QR di kasir Antarkita Gaming. Setiap kode hanya bisa dipakai 1x dan tidak bisa di-refund.</p>
+        <p className="text-muted max-w-sm text-sm">Tunjukkan kode atau QR di kasir Antarkita Gaming. Setiap kode hanya bisa dipakai 1x, berlaku {RULES.voucherValidDays} hari sejak pembelian, dan tidak bisa di-refund.</p>
       </div>
       <div className="mt-8 grid gap-5 [perspective:1200px] md:grid-cols-2">
         {order.vouchers.map((v, i) => (
           <VoucherCard key={v.code} v={v} i={i} productName={order.productName} />
         ))}
       </div>
+      <BookingNotice className="mt-8" />
     </div>
   );
 }

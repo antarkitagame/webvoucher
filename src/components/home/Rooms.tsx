@@ -59,7 +59,7 @@ export default function Rooms() {
         <div data-reveal>
           <p className="eyebrow">Pricelist · per {RULES.durationHours} jam</p>
           <h2 className="mt-4 max-w-2xl text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
-            Pilih ruangan, beli vouchernya sekarang.
+            Pilih ruangan, beli tiketnya sekarang.
           </h2>
         </div>
         <div data-reveal className="flex flex-col items-start gap-3 md:items-end">

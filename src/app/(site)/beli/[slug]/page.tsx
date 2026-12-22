@@ -5,7 +5,7 @@ import Checkout from "@/components/Checkout";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const room = getRoom((await params).slug);
-  return { title: room ? `Beli voucher ${room.name}` : "Beli voucher" };
+  return { title: room ? `Beli tiket ${room.name}` : "Beli tiket" };
 }
 
 export default async function BuyPage({

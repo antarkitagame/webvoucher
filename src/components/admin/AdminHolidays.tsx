@@ -42,7 +42,7 @@ export default function AdminHolidays() {
     <div className="mx-auto max-w-2xl">
       <h1 className="text-3xl font-semibold tracking-tight">Tanggal merah</h1>
       <p className="text-muted mt-1 text-sm">
-        Voucher Weekday tidak bisa di-redeem pada Sabtu, Minggu, dan tanggal yang ada di daftar ini.
+        Tiket Weekday tidak bisa di-redeem pada Sabtu, Minggu, dan tanggal yang ada di daftar ini.
       </p>
       <form onSubmit={add} className="card mt-6 grid gap-3 p-5 sm:grid-cols-[auto_1fr_auto]">
         <input type="date" required className="field" value={day} onChange={(e) => setDay(e.target.value)} />

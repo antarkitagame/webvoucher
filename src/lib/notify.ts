@@ -44,7 +44,7 @@ async function sendEmail(to: string, subject: string, html: string) {
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-/** System sends the voucher codes after the admin approves the payment. */
+/** System sends the tiket codes after the admin approves the payment. */
 export async function sendVoucherCodes(order: OrderRow, codes: { code: string; expires_at: string }[]) {
   const link = `${siteUrl()}/cek?no=${encodeURIComponent(order.order_no)}`;
   const expires = dateTime(codes[0]?.expires_at);
@@ -52,14 +52,14 @@ export async function sendVoucherCodes(order: OrderRow, codes: { code: string; e
 
   const wa =
     `Halo ${order.customer_name}, pembayaran pesanan *${order.order_no}* sudah terverifikasi ✅\n\n` +
-    `Voucher ${order.product_name} (${VARIANT_LABEL[order.variant]}, ${RULES.durationHours} jam):\n${list}\n\n` +
+    `Tiket ${order.product_name} (${VARIANT_LABEL[order.variant]}, ${RULES.durationHours} jam):\n${list}\n\n` +
     `Berlaku sampai: ${expires}\n${VARIANT_HINT[order.variant]}.\n` +
     `Tunjukkan kode di kasir Antarkita Gaming. Kode hanya bisa dipakai 1x dan tidak bisa di-refund.\n\n` +
     `Detail pesanan: ${link}`;
 
   const html = `
   <div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#13171B">
-    <h2 style="color:#0030CF">Voucher kamu sudah siap!</h2>
+    <h2 style="color:#0030CF">Tiket kamu sudah siap!</h2>
     <p>Halo ${esc(order.customer_name)}, pembayaran pesanan <b>${esc(order.order_no)}</b> sudah terverifikasi.</p>
     <p><b>${esc(order.product_name)}</b> · ${VARIANT_LABEL[order.variant]} · ${RULES.durationHours} jam</p>
     ${codes
@@ -75,7 +75,7 @@ export async function sendVoucherCodes(order: OrderRow, codes: { code: string; e
 
   const [w, e] = await Promise.all([
     sendWhatsapp(order.customer_whatsapp, wa),
-    sendEmail(order.customer_email, `Voucher Antarkita Gaming — ${order.order_no}`, html),
+    sendEmail(order.customer_email, `Tiket Antarkita Gaming — ${order.order_no}`, html),
   ]);
   return { whatsapp: w, email: e };
 }

@@ -47,7 +47,7 @@ export default function LoginForm() {
     <motion.form onSubmit={submit} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} className="card w-full max-w-sm p-8">
       <Image src="/images/logo-mark.png" alt="" width={52} height={36} className="h-9 w-auto" />
       <h1 className="mt-6 text-2xl font-semibold">Admin Antarkita Gaming</h1>
-      <p className="text-muted mt-1 text-sm">Masuk untuk verifikasi pembayaran dan redeem voucher.</p>
+      <p className="text-muted mt-1 text-sm">Masuk untuk verifikasi pembayaran dan redeem tiket.</p>
       <div className="mt-6 space-y-4">
         <div>
           <label className="label" htmlFor="email">Email</label>

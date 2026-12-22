@@ -49,7 +49,7 @@ export default function Header() {
             Admin
           </Link>
           <Link href="/#ruangan" className="btn btn-primary hidden !py-2.5 !text-sm sm:inline-flex">
-            Beli Voucher
+            Beli Tiket
           </Link>
           <button
             type="button"
@@ -86,7 +86,7 @@ export default function Header() {
                 Admin
               </Link>
               <Link href="/#ruangan" onClick={() => setOpen(false)} className="btn btn-primary w-full">
-                Beli Voucher
+                Beli Tiket
               </Link>
             </div>
           </motion.nav>

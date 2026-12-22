@@ -98,7 +98,7 @@ export default function AdminOrders() {
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Verifikasi pembayaran</h1>
           <p className="text-muted mt-1 text-sm">
-            Cek mutasi BCA, lalu setujui. Kode voucher dibuat & dikirim otomatis oleh sistem. Target verifikasi ≤ {RULES.verifyMinutes} menit.
+            Cek mutasi BCA, lalu setujui. Kode tiket dibuat & dikirim otomatis oleh sistem. Target verifikasi ≤ {RULES.verifyMinutes} menit.
           </p>
         </div>
         <input className="field md:max-w-xs" placeholder="Cari no. pesanan / nama / WA" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -217,7 +217,7 @@ function OrderCard({ o, now, onProof, onDone }: { o: AdminOrder; now: number; on
           {o.status === "waiting_verification" && <Countdown deadline={o.verifyDeadline} now={now} />}
         </div>
         <p className="mt-2 text-2xl font-semibold">{rupiah(o.totalAmount)} <CopyButton value={String(o.totalAmount)} /></p>
-        <p className="text-muted mt-1 text-sm">{o.productName} · {VARIANT_LABEL[o.variant]} · {o.quantity} voucher</p>
+        <p className="text-muted mt-1 text-sm">{o.productName} · {VARIANT_LABEL[o.variant]} · {o.quantity} tiket</p>
         <dl className="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
           <div><dt className="text-muted inline">Pembeli: </dt><dd className="inline">{o.customerName}</dd></div>
           <div><dt className="text-muted inline">WA: </dt><dd className="inline"><a className="hover:text-glow" href={`https://wa.me/${o.customerWhatsapp}`} target="_blank" rel="noreferrer">+{o.customerWhatsapp}</a></dd></div>

@@ -9,9 +9,9 @@ import AuthRedirect from "@/components/AuthRedirect";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: { default: "Antarkita Gaming — Voucher Main Online", template: "%s · Antarkita Gaming" },
+  title: { default: "Antarkita Gaming — Tiket Main Online", template: "%s · Antarkita Gaming" },
   description:
-    "Beli voucher main 2 jam Antarkita Gaming Malang secara online. Private room PS5, Nintendo, Netflix & karaoke. Bayar transfer BCA, kode voucher dikirim otomatis.",
+    "Beli tiket main 2 jam Antarkita Gaming Malang secara online. Private room PS5, Nintendo, Netflix & karaoke. Bayar transfer BCA, kode tiket dikirim otomatis.",
   openGraph: { images: ["/images/lobby-hero.webp"], locale: "id_ID", type: "website" },
 };
 

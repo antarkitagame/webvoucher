@@ -34,8 +34,8 @@ export default function Cta() {
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-signal/40" />
         <div className="relative px-8 py-20 md:px-16 md:py-28">
           <h2 className="max-w-2xl text-4xl font-semibold leading-tight tracking-tight md:text-6xl">Amankan sesi main kamu sekarang.</h2>
-          <p className="text-muted mt-5 max-w-lg">Beli voucher dari rumah, datang ke Antarkita Gaming, tunjukkan kode, langsung main.</p>
-          <Link href="#ruangan" className="btn btn-primary mt-9">Beli Voucher</Link>
+          <p className="text-muted mt-5 max-w-lg">Beli tiket dari rumah, datang ke Antarkita Gaming, tunjukkan kode, langsung main.</p>
+          <Link href="#ruangan" className="btn btn-primary mt-9">Beli Tiket</Link>
         </div>
       </div>
     </section>
