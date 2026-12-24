@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: { default: "Antarkita Gaming — Tiket Main Online", template: "%s · Antarkita Gaming" },
   description:
     "Beli tiket main 2 jam Antarkita Gaming Malang secara online. Private room PS5, Nintendo, Netflix & karaoke. Bayar transfer BCA, kode tiket dikirim otomatis.",
-  openGraph: { images: ["/images/lobby-hero.webp"], locale: "id_ID", type: "website" },
+  openGraph: { images: ["/images/hero-lorong.webp"], locale: "id_ID", type: "website" },
 };
 
 export const viewport: Viewport = { themeColor: "#13171b" };

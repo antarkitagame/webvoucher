@@ -9,13 +9,13 @@ import { EXTRAS } from "@/lib/catalog";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const PHOTOS = [
-  { src: "/images/lobby-2.webp", label: "Lobby" },
-  { src: "/images/lorong.webp", label: "Lorong ruangan" },
-  { src: "/images/suite-a.webp", label: "Suite A" },
-  { src: "/images/suite-tv.webp", label: "Layar 75 inch" },
-  { src: "/images/suite-b.webp", label: "Suite B" },
-  { src: "/images/vip-b.webp", label: "VIP Room" },
-  { src: "/images/suite-tv-2.webp", label: "Setup console" },
+  { src: "/images/g-lorong-lt2.webp", label: "Lorong lantai 2" },
+  { src: "/images/g-vip-a-2.webp", label: "VIP Room A" },
+  { src: "/images/g-suite-a.webp", label: "Suite A" },
+  { src: "/images/g-vip-a-3.webp", label: "VIP Room A" },
+  { src: "/images/g-lorong.webp", label: "Lorong ruangan" },
+  { src: "/images/g-musholla.webp", label: "Musholla" },
+  { src: "/images/g-toilet.webp", label: "Toilet & tempat wudhu" },
 ];
 
 export default function Gallery() {

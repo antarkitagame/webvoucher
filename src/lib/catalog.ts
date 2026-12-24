@@ -21,7 +21,7 @@ export const ROOMS: Room[] = [
     facilities: ["Private Room", "TV 55 Inch khusus gamer (4K 100 Hz)", "Small Table"],
     capacity: 5,
     price: { weekday: 50000, weekend: 70000 },
-    image: "/images/vip-a.webp",
+    image: "/images/vip-a-new.webp",
   },
   {
     slug: "vip-room-b",
@@ -31,7 +31,7 @@ export const ROOMS: Room[] = [
     facilities: ["Private Room", "TV 55 Inch khusus gamer (4K 100 Hz)", "PlayStation Network", "Small Table"],
     capacity: 5,
     price: { weekday: 60000, weekend: 80000 },
-    image: "/images/vip-b.webp",
+    image: "/images/vip-b-new.webp",
     smokingOption: true,
   },
   {
@@ -49,7 +49,7 @@ export const ROOMS: Room[] = [
     ],
     capacity: 6,
     price: { weekday: 100000, weekend: 140000 },
-    image: "/images/vvip.webp",
+    image: "/images/vvip-new.webp",
   },
   {
     slug: "suite-a-room",
@@ -65,7 +65,7 @@ export const ROOMS: Room[] = [
     ],
     capacity: 8,
     price: { weekday: 160000, weekend: 200000 },
-    image: "/images/suite-a.webp",
+    image: "/images/suite-a-new.webp",
   },
   {
     slug: "suite-b-room",
@@ -82,7 +82,7 @@ export const ROOMS: Room[] = [
     ],
     capacity: 10,
     price: { weekday: 160000, weekend: 200000 },
-    image: "/images/suite-b.webp",
+    image: "/images/suite-b-new.webp",
     smokingOption: true,
   },
   {

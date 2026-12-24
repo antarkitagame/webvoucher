@@ -29,7 +29,7 @@ export default function Cta() {
     <section ref={root} className="mx-auto max-w-7xl px-6 pt-32">
       <div className="cta-box relative overflow-hidden rounded-[2rem]">
         <div className="cta-img absolute inset-0">
-          <Image src="/images/lorong.webp" alt="" fill sizes="100vw" className="object-cover" />
+          <Image src="/images/g-lorong-lt2.webp" alt="" fill sizes="100vw" className="object-cover" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-signal/40" />
         <div className="relative px-8 py-20 md:px-16 md:py-28">
