@@ -6,28 +6,32 @@ import { BANK, RULES } from "@/lib/catalog";
 
 export const FAQS = [
   {
-    q: "Berapa lama durasi satu voucher?",
-    a: `Satu voucher berlaku untuk ${RULES.durationHours} jam bermain di ruangan yang kamu pilih.`,
+    q: "Berapa lama durasi satu tiket?",
+    a: `Satu tiket berlaku untuk ${RULES.durationHours} jam bermain di ruangan yang kamu pilih.`,
   },
   {
-    q: "Apa beda voucher Weekday dan Weekend?",
-    a: "Voucher Weekday hanya bisa dipakai Senin–Jumat dan bukan tanggal merah. Voucher Weekend bisa dipakai setiap hari, termasuk Sabtu, Minggu, dan tanggal merah.",
+    q: "Apa beda tiket Weekday dan Weekend?",
+    a: "Tiket Weekday hanya bisa dipakai Senin–Jumat dan bukan tanggal merah. Tiket Weekend bisa dipakai setiap hari, termasuk Sabtu, Minggu, dan tanggal merah.",
   },
   {
     q: "Bagaimana cara bayarnya?",
     a: `Transfer ke rekening ${BANK.bank} ${BANK.accountNumberDisplay} a.n. ${BANK.accountName}, lalu upload bukti transfer di halaman pesanan. Admin akan memverifikasi maksimal ${RULES.verifyMinutes} menit setelah bukti diunggah.`,
   },
   {
-    q: "Kapan dan lewat mana kode voucher dikirim?",
+    q: "Kapan dan lewat mana kode tiket dikirim?",
     a: "Begitu pembayaran diverifikasi, sistem otomatis membuat kode unik dan menampilkannya di halaman pesanan. Kode juga dikirim ke email dan WhatsApp yang kamu isi saat checkout.",
   },
   {
-    q: "Berapa lama kode voucher berlaku?",
-    a: `Kode berlaku ${RULES.voucherValidDays} hari sejak diterbitkan dan hanya bisa dipakai satu kali.`,
+    q: "Berapa lama kode tiket berlaku?",
+    a: `Tiket berlaku ${RULES.voucherValidDays} hari sejak tanggal pembelian dan hanya bisa dipakai satu kali. Setelah lewat ${RULES.voucherValidDays} hari, tiket otomatis kedaluwarsa dan tidak bisa di-redeem.`,
   },
   {
-    q: "Apakah voucher bisa di-refund?",
-    a: "Tidak. Voucher yang sudah dibayar tidak bisa di-refund atau ditukar dengan uang.",
+    q: "Apakah saya perlu booking sebelum datang?",
+    a: "Ya, sebaiknya konfirmasi dulu ke WhatsApp admin apakah ruangan tersedia di jam yang kamu mau. Tiket bisa dipakai dengan datang langsung ke Antarkita Gaming atau booking lewat WhatsApp admin, tapi saat jam ramai ruangan bisa penuh.",
+  },
+  {
+    q: "Apakah tiket bisa di-refund?",
+    a: "Tidak. Tiket yang sudah dibayar tidak bisa di-refund atau ditukar dengan uang.",
   },
   {
     q: "Link pesanan saya hilang, bagaimana?",

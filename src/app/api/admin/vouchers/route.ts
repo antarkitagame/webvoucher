@@ -26,7 +26,7 @@ export const POST = adminRoute(async (req, _ctx, admin) => {
     .select("code, product_name, variant, status, issued_at, expires_at, redeemed_at, orders(order_no, customer_name, customer_whatsapp)")
     .eq("code", code)
     .maybeSingle();
-  if (!v) return fail("Kode voucher tidak ditemukan.", 404);
+  if (!v) return fail("Kode tiket tidak ditemukan.", 404);
   const order = (Array.isArray(v.orders) ? v.orders[0] : v.orders) as
     | { order_no: string; customer_name: string; customer_whatsapp: string }
     | null;

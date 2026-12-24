@@ -1,6 +1,6 @@
-# Antarkita Gaming — Web Voucher v1.0 (B2C)
+# Antarkita Gaming — Web Tiket v1.0 (B2C)
 
-Toko online voucher main 2 jam untuk Antarkita Gaming, Malang.
+Toko online tiket main 2 jam untuk Antarkita Gaming, Malang.
 
 - **Frontend:** Next.js 16 (App Router) + Tailwind CSS 4, animasi **GSAP** (ScrollTrigger, SplitText), **Motion**, dan smooth scroll **Lenis**.
 - **Database, login admin, penyimpanan bukti transfer:** Supabase.
@@ -12,19 +12,19 @@ Toko online voucher main 2 jam untuk Antarkita Gaming, Malang.
 
 **Admin:** login di `/admin` → tab *Menunggu verifikasi* (urut dari batas waktu terdekat, ada bunyi saat pesanan baru masuk) → lihat bukti, cek mutasi BCA → **Setujui** atau **Tolak** dengan alasan. Setelah disetujui, **sistem** yang membuat kode unik dan mengirimkannya.
 
-**Kasir:** `/admin/redeem` → ketik kode → *Tandai terpakai*. Sistem menolak kode yang sudah dipakai, kedaluwarsa, atau voucher Weekday yang dipakai Sabtu/Minggu/tanggal merah.
+**Kasir:** `/admin/redeem` → ketik kode → *Tandai terpakai*. Sistem menolak kode yang sudah dipakai, kedaluwarsa, atau tiket Weekday yang dipakai Sabtu/Minggu/tanggal merah.
 
 ## Aturan yang sudah diterapkan
 
 | Aturan | Nilai | Lokasi di kode |
 | --- | --- | --- |
-| Durasi voucher | 2 jam | `src/lib/catalog.ts` (`RULES`) |
+| Durasi tiket | 2 jam | `src/lib/catalog.ts` (`RULES`) |
 | Target verifikasi | 20 menit sejak bukti diunggah | `RULES.verifyMinutes` |
-| Masa berlaku kode | 7 hari sejak disetujui | `supabase/migrations` (`approve_order`) |
+| Masa berlaku tiket | 30 hari sejak tanggal pembelian | `supabase/migrations` (`approve_order`) |
 | Pemakaian kode | 1x | `redeem_voucher` |
 | Refund | Tidak bisa | Syarat & ketentuan, checkbox checkout |
 | Pesanan tanpa bukti | Kedaluwarsa setelah 24 jam | `RULES.unpaidExpiryHours` |
-| Maks. voucher per pesanan | 10 | `RULES.maxQty` |
+| Maks. tiket per pesanan | 10 | `RULES.maxQty` |
 | Format kode | `AKG-XXXX-XXXX` (acak, tanpa 0/O/1/I) | `generate_voucher_code` |
 
 Harga dan fasilitas ruangan ada di `src/lib/catalog.ts` (`ROOMS`). Ubah di sana lalu deploy ulang.
@@ -53,11 +53,12 @@ Harga dan fasilitas ruangan ada di `src/lib/catalog.ts` (`ROOMS`). Ubah di sana 
 
 ### 3. Pengiriman kode otomatis
 Kode **selalu** tampil di halaman pesanan pembeli (halaman memperbarui sendiri). Agar sistem juga mengirim ke:
-- **WhatsApp:** daftar di Fonnte, sambungkan nomor WA toko, isi `FONNTE_TOKEN`. Nomor `ADMIN_WHATSAPP` juga akan menerima notifikasi setiap ada bukti transfer baru.
+- **Notifikasi admin (WhatsApp):** daftar di Fonnte, sambungkan satu nomor WA sebagai pengirim, isi `FONNTE_TOKEN` dan `ADMIN_WHATSAPP` (nomor penerima, boleh beberapa dipisah koma). Setiap customer upload bukti transfer, admin menerima pesan berisi nomor pesanan, total, nama pengirim, dan link panel.
+- **WhatsApp ke customer (opsional):** isi `WHATSAPP_NOTIFY_CUSTOMER=true` agar kode tiket juga dikirim ke WA customer.
 - **Email:** daftar di Resend, verifikasi domain, isi `RESEND_API_KEY` dan `EMAIL_FROM`.
 
 ### 4. Tanggal merah
-Isi daftar tanggal merah di `/admin/tanggal-merah`. Voucher Weekday otomatis ditolak di tanggal tersebut (Sabtu & Minggu sudah otomatis).
+Isi daftar tanggal merah di `/admin/tanggal-merah`. Tiket Weekday otomatis ditolak di tanggal tersebut (Sabtu & Minggu sudah otomatis).
 
 ## Jalankan di komputer sendiri
 ```bash

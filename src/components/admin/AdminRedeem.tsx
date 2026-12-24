@@ -51,7 +51,7 @@ export default function AdminRedeem() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="text-3xl font-semibold tracking-tight">Redeem voucher</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">Redeem tiket</h1>
       <p className="text-muted mt-1 text-sm">
         Masukkan kode dari pelanggan, cek, lalu tandai terpakai. Satu kode hanya bisa dipakai 1x ({RULES.durationHours} jam).
       </p>
@@ -91,7 +91,7 @@ export default function AdminRedeem() {
           <motion.div key={info.code + info.state} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="card mt-6 p-6">
             {done && (
               <motion.p initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="mb-5 rounded-xl bg-ok/15 p-4 text-center font-semibold text-ok ring-1 ring-ok/30">
-                ✓ Voucher berhasil di-redeem. Selamat bermain!
+                ✓ Tiket berhasil di-redeem. Selamat bermain!
               </motion.p>
             )}
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -106,7 +106,7 @@ export default function AdminRedeem() {
               {info.redeemedAt && <div><dt className="text-muted">Dipakai</dt><dd>{dateTime(info.redeemedAt)}</dd></div>}
             </dl>
             {info.variant === "weekday" && info.state === "active" && (
-              <p className="text-muted mt-4 text-xs">Voucher Weekday: tidak berlaku Sabtu, Minggu, dan tanggal merah (sistem akan menolak otomatis).</p>
+              <p className="text-muted mt-4 text-xs">Tiket Weekday: tidak berlaku Sabtu, Minggu, dan tanggal merah (sistem akan menolak otomatis).</p>
             )}
             {info.state === "active" && !done && (
               <button className="btn btn-primary mt-6 w-full" disabled={busy} onClick={() => call("redeem")}>

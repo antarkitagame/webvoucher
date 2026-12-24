@@ -6,6 +6,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { RULES, VARIANT_HINT, VARIANT_LABEL, type Room, type Variant } from "@/lib/catalog";
 import { rupiah } from "@/lib/format";
+import BookingNotice from "./BookingNotice";
 import { VariantToggle } from "./home/Rooms";
 
 export default function Checkout({ room, initialVariant }: { room: Room; initialVariant: Variant }) {
@@ -49,7 +50,7 @@ export default function Checkout({ room, initialVariant }: { room: Room; initial
             <Image src={room.image} alt={room.name} fill priority sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/90 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">
-              <p className="eyebrow">Voucher {RULES.durationHours} jam</p>
+              <p className="eyebrow">Tiket {RULES.durationHours} jam</p>
               <h1 className="mt-2 text-4xl font-semibold tracking-tight md:text-5xl">{room.name}</h1>
             </div>
           </div>
@@ -89,12 +90,12 @@ export default function Checkout({ room, initialVariant }: { room: Room; initial
           <VariantToggle value={variant} onChange={setVariant} id="checkout" />
           <p className="text-muted mt-2 text-xs">{VARIANT_HINT[variant]}</p>
 
-          <p className="label mt-6">Jumlah voucher</p>
+          <p className="label mt-6">Jumlah tiket</p>
           <div className="flex items-center gap-3">
             <button type="button" className="grid size-11 place-items-center rounded-full ring-1 ring-line hover:bg-white/5 disabled:opacity-40" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="Kurangi">−</button>
             <span className="w-10 text-center text-xl font-semibold tabular-nums" aria-live="polite">{qty}</span>
             <button type="button" className="grid size-11 place-items-center rounded-full ring-1 ring-line hover:bg-white/5 disabled:opacity-40" onClick={() => setQty((q) => Math.min(RULES.maxQty, q + 1))} disabled={qty >= RULES.maxQty} aria-label="Tambah">+</button>
-            <span className="text-muted text-xs">× {RULES.durationHours} jam · 1 kode per voucher</span>
+            <span className="text-muted text-xs">× {RULES.durationHours} jam · 1 kode per tiket</span>
           </div>
 
           <div className="mt-6 grid gap-4">
@@ -125,10 +126,12 @@ export default function Checkout({ room, initialVariant }: { room: Room; initial
             </div>
           </div>
 
+          <BookingNotice className="mt-5" />
+
           <label className="mt-5 flex cursor-pointer gap-3 text-sm">
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-[#0030cf]" />
             <span className="text-muted">
-              Saya setuju dengan <Link href="/syarat" target="_blank" className="text-glow underline">syarat & ketentuan</Link>: kode berlaku {RULES.voucherValidDays} hari, sekali pakai, dan tidak bisa di-refund.
+              Saya setuju dengan <Link href="/syarat" target="_blank" className="text-glow underline">syarat & ketentuan</Link>: tiket berlaku {RULES.voucherValidDays} hari sejak pembelian, sekali pakai, tidak bisa di-refund, dan saya akan konfirmasi ketersediaan ruangan ke admin sebelum datang.
             </span>
           </label>
 
