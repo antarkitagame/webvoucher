@@ -9,6 +9,7 @@ import { EXTRAS } from "@/lib/catalog";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const PHOTOS = [
+  { src: "/images/hero-lorong.webp", label: "Lorong lantai 1" },
   { src: "/images/g-lorong-lt2.webp", label: "Lorong lantai 2" },
   { src: "/images/g-vip-a-2.webp", label: "VIP Room A" },
   { src: "/images/g-suite-a.webp", label: "Suite A" },

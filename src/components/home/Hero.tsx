@@ -50,9 +50,10 @@ export default function Hero() {
     <section ref={root} className="relative flex min-h-[100svh] flex-col overflow-hidden">
       <div className="absolute inset-0">
         <div className="hero-media absolute inset-0 will-change-transform">
-          <Image src="/images/hero-lorong.webp" alt="Lorong ruangan Antarkita Gaming" fill priority sizes="100vw" className="object-cover" />
+          <Image src="/images/hero-fun.webp" alt="Teman-teman main game dan karaoke bareng di private room" fill priority sizes="100vw" className="object-cover object-[72%_center] md:object-center" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/55 to-ink" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/30 to-ink" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/20 to-transparent" />
         <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_20%_30%,rgba(0,48,207,.35),transparent)]" />
       </div>
 
