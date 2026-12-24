@@ -5,7 +5,11 @@ import type { OrderRow } from "./orders";
 
 const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 
-/** WhatsApp via Fonnte (optional: only if FONNTE_TOKEN is set). */
+/**
+ * WhatsApp via Fonnte (optional: only if FONNTE_TOKEN is set).
+ * `target` may hold several numbers separated by commas. Fonnte answers HTTP 200 even when it
+ * refuses a message, so success is read from the JSON `status` field.
+ */
 async function sendWhatsapp(target: string, message: string) {
   const token = process.env.FONNTE_TOKEN;
   if (!token || !target) return false;
@@ -15,12 +19,18 @@ async function sendWhatsapp(target: string, message: string) {
     body.set("message", message);
     body.set("countryCode", "62");
     const res = await fetch("https://api.fonnte.com/send", { method: "POST", headers: { Authorization: token }, body });
-    return res.ok;
+    const data = (await res.json().catch(() => null)) as { status?: boolean; Status?: boolean; reason?: string } | null;
+    const ok = res.ok && (data?.status ?? data?.Status) === true;
+    if (!ok) console.error("whatsapp send failed", res.status, data?.reason ?? "");
+    return ok;
   } catch (e) {
     console.error("whatsapp send failed", e);
     return false;
   }
 }
+
+/** Customer messages over WhatsApp are opt-in, so turning on admin alerts never messages customers by surprise. */
+const customerWhatsapp = (n: string) => (process.env.WHATSAPP_NOTIFY_CUSTOMER === "true" ? n : "");
 
 /** Email via Resend (optional: only if RESEND_API_KEY is set). */
 async function sendEmail(to: string, subject: string, html: string) {
@@ -74,7 +84,7 @@ export async function sendVoucherCodes(order: OrderRow, codes: { code: string; e
   </div>`;
 
   const [w, e] = await Promise.all([
-    sendWhatsapp(order.customer_whatsapp, wa),
+    sendWhatsapp(customerWhatsapp(order.customer_whatsapp), wa),
     sendEmail(order.customer_email, `Tiket Antarkita Gaming — ${order.order_no}`, html),
   ]);
   return { whatsapp: w, email: e };
@@ -85,21 +95,26 @@ export async function sendRejected(order: OrderRow, reason: string) {
     `Halo ${order.customer_name}, pembayaran pesanan *${order.order_no}* belum bisa kami verifikasi.\n` +
     `Alasan: ${reason}\n\nSilakan hubungi admin Antarkita Gaming untuk bantuan.`;
   await Promise.all([
-    sendWhatsapp(order.customer_whatsapp, msg),
+    sendWhatsapp(customerWhatsapp(order.customer_whatsapp), msg),
     sendEmail(order.customer_email, `Pembayaran ${order.order_no} belum terverifikasi`, `<p>${esc(msg).replace(/\n/g, "<br>")}</p>`),
   ]);
 }
 
-/** Ping the admin when a customer uploads proof of transfer. */
+/** Ping the admin when a customer uploads proof of transfer, so payment is checked within the target time. */
 export async function notifyAdminNewProof(order: OrderRow) {
   const msg =
-    `🔔 Bukti transfer baru\n${order.order_no} · ${order.product_name} x${order.quantity}\n` +
-    `Total ${rupiah(order.total_amount)} · a.n. ${order.sender_name ?? "-"}\n` +
-    `Verifikasi sebelum ${dateTime(order.verify_deadline)}\n${siteUrl()}/admin`;
+    `🔔 *Pembayaran baru, mohon dicek*\n\n` +
+    `Pesanan: ${order.order_no}\n` +
+    `Tiket: ${order.product_name} (${VARIANT_LABEL[order.variant]}) x${order.quantity}\n` +
+    `Total: *${rupiah(order.total_amount)}*\n` +
+    `Pengirim transfer: ${order.sender_name ?? "-"}\n` +
+    `Customer: ${order.customer_name} · ${order.customer_whatsapp}\n\n` +
+    `Cek mutasi BCA, lalu setujui sebelum ${dateTime(order.verify_deadline)} (maks. ${RULES.verifyMinutes} menit).\n` +
+    `${siteUrl()}/admin`;
   await Promise.all([
     sendWhatsapp(process.env.ADMIN_WHATSAPP ?? "", msg),
     process.env.ADMIN_EMAIL
-      ? sendEmail(process.env.ADMIN_EMAIL, `Bukti transfer baru ${order.order_no}`, `<p>${esc(msg).replace(/\n/g, "<br>")}</p>`)
+      ? sendEmail(process.env.ADMIN_EMAIL, `Pembayaran baru ${order.order_no}`, `<p>${esc(msg).replace(/\n/g, "<br>")}</p>`)
       : Promise.resolve(false),
   ]);
 }

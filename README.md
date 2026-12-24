@@ -53,7 +53,8 @@ Harga dan fasilitas ruangan ada di `src/lib/catalog.ts` (`ROOMS`). Ubah di sana 
 
 ### 3. Pengiriman kode otomatis
 Kode **selalu** tampil di halaman pesanan pembeli (halaman memperbarui sendiri). Agar sistem juga mengirim ke:
-- **WhatsApp:** daftar di Fonnte, sambungkan nomor WA toko, isi `FONNTE_TOKEN`. Nomor `ADMIN_WHATSAPP` juga akan menerima notifikasi setiap ada bukti transfer baru.
+- **Notifikasi admin (WhatsApp):** daftar di Fonnte, sambungkan satu nomor WA sebagai pengirim, isi `FONNTE_TOKEN` dan `ADMIN_WHATSAPP` (nomor penerima, boleh beberapa dipisah koma). Setiap customer upload bukti transfer, admin menerima pesan berisi nomor pesanan, total, nama pengirim, dan link panel.
+- **WhatsApp ke customer (opsional):** isi `WHATSAPP_NOTIFY_CUSTOMER=true` agar kode tiket juga dikirim ke WA customer.
 - **Email:** daftar di Resend, verifikasi domain, isi `RESEND_API_KEY` dan `EMAIL_FROM`.
 
 ### 4. Tanggal merah
